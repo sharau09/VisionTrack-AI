@@ -1,0 +1,1 @@
+Place sample media here locally. Do not commit private CCTV footage, personal data, large model weights, or media you do not have permission to distribute. This directory is git-ignored except for this README.
