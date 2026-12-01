@@ -1,7 +1,6 @@
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
-from ultralytics import YOLO
 
 @dataclass
 class Detection:
@@ -17,6 +16,14 @@ class Detection:
 class ObjectDetector:
     def __init__(self, model_path: str = "yolo11n.pt", confidence: float = 0.35,
                  iou: float = 0.50, device: str = "cpu"):
+        # Import lazily so API metadata and health checks work without loading ML dependencies.
+        try:
+            from ultralytics import YOLO
+        except ImportError as exc:
+            raise RuntimeError(
+                "Ultralytics is required for inference. Install project dependencies with "
+                "'pip install -r requirements.txt'."
+            ) from exc
         self.model_path = model_path
         self.confidence = confidence
         self.iou = iou
