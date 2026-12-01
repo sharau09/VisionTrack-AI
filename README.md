@@ -3,16 +3,15 @@
 
 VisionTrack AI is an extensible computer-vision platform for detecting objects in images and video, tracking them across frames, recording zone events, and exposing results through an API and operator dashboard.
 
-> **Status:** Engineering starter implementation. The repository contains runnable inference/API/dashboard scaffolding, tests, Docker configuration, and an evaluation protocol. Benchmark results and production readiness must be established by running the workflow on documented data.
+> **Status:** Engineering starter implementation. It includes YOLO inference and tracking integrations, polygon zone-event primitives, a FastAPI service, a Streamlit dashboard, tests, Docker configuration, and an evaluation protocol. Benchmark results and production readiness must be established by running the workflow on documented data.
 
 ## Capabilities
 - YOLO-based object detection with configurable confidence and class filters.
-- Multi-object tracking with persistent per-video track IDs using ByteTrack.
-- Polygon-based zone entry and exit events.
+- Multi-object tracking with per-video track IDs using ByteTrack.
+- Polygon-based zone entry and exit event primitives.
 - Separate concepts for object classes, temporary track IDs, and verified business asset identities.
 - FastAPI inference endpoints and a Streamlit operator dashboard.
-- Configuration via environment variables and Docker Compose.
-- Initial unit tests and GitHub Actions CI.
+- Environment-based configuration, Docker, and GitHub Actions CI.
 
 ## Architecture
 ```mermaid
@@ -24,7 +23,7 @@ flowchart TD
   E --> F[Asset Event Store]
   F --> G[FastAPI]
   G --> H[Streamlit Dashboard]
-  G --> I[PostgreSQL - optional]
+  G --> I[PostgreSQL - future integration]
 ```
 
 ## Quick start
@@ -37,30 +36,26 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env`, then run image inference:
+Copy `.env.example` to `.env`. Add authorized media to `assets/`, then run:
 
 ```bash
 python -m visiontrack.cli detect --source assets/sample.jpg
-python -m visiontrack.cli track --source assets/sample.mp4 --output outputs/tracked.mp4
+python -m visiontrack.cli track --source assets/sample.mp4
 ```
 
-The first run downloads the configured pretrained YOLO weights. Add your own permitted sample media under `assets/`; media and model weights are git-ignored.
+The first run downloads the configured pretrained YOLO weights. Media and model weights are git-ignored and are not included in this repository.
 
-Start the API:
-
+## Run the API and dashboard
 ```bash
 uvicorn visiontrack.api.main:app --reload
 ```
-
-Open `http://127.0.0.1:8000/docs`.
-
-Start the dashboard in another terminal:
+Open `http://127.0.0.1:8000/docs`. In another terminal:
 
 ```bash
 streamlit run dashboard/app.py
 ```
 
-Docker:
+Or run the services with Docker:
 
 ```bash
 docker compose up --build
@@ -75,6 +70,14 @@ Example:
 
 ```bash
 curl -X POST "http://127.0.0.1:8000/v1/detect" -F "file=@assets/sample.jpg"
+```
+
+## Tests
+Install the lightweight test dependencies and run the unit/API checks:
+
+```bash
+pip install -r requirements-test.txt
+pytest -q
 ```
 
 ## Data strategy
@@ -107,14 +110,14 @@ docs/         Architecture, identity and evaluation guidance
 
 ## Roadmap
 - [x] YOLO inference abstraction
-- [x] Video tracking pipeline
+- [x] Video tracking integration
 - [x] Polygon zone event engine
 - [x] FastAPI endpoints
 - [x] Streamlit upload dashboard
 - [x] Unit tests and CI workflow
 - [ ] Domain-specific labelled equipment dataset
 - [ ] Visual re-identification and cross-camera identity resolution
-- [ ] PostgreSQL production repository and migrations
+- [ ] PostgreSQL repository and migrations
 - [ ] Alert delivery, authentication, and role-based access
 - [ ] Edge deployment profiling and model quantization
 
