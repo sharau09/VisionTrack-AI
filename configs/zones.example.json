@@ -1,0 +1,8 @@
+{
+  "camera_id": "warehouse-camera-01",
+  "coordinate_system": "pixel",
+  "zones": [
+    {"name": "restricted_area", "polygon": [[100, 100], [500, 100], [500, 400], [100, 400]]},
+    {"name": "loading_bay", "polygon": [[550, 100], [900, 100], [900, 500], [550, 500]]}
+  ]
+}
