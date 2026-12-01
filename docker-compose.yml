@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      VISIONTRACK_MODEL: ${VISIONTRACK_MODEL:-yolo11n.pt}
+      VISIONTRACK_CONFIDENCE: ${VISIONTRACK_CONFIDENCE:-0.35}
+      VISIONTRACK_IOU: ${VISIONTRACK_IOU:-0.50}
+      VISIONTRACK_DEVICE: ${VISIONTRACK_DEVICE:-cpu}
+    volumes: ["./outputs:/app/outputs", "./assets:/app/assets"]
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0"]
+    ports: ["8501:8501"]
+    environment:
+      VISIONTRACK_API_URL: http://api:8000
+    depends_on: [api]
+  db:
+    image: postgres:16
+    profiles: ["database"]
+    environment:
+      POSTGRES_DB: visiontrack
+      POSTGRES_USER: visiontrack
+      POSTGRES_PASSWORD: change_me_locally
+    ports: ["5432:5432"]
+    volumes: ["visiontrack_db:/var/lib/postgresql/data"]
+volumes:
+  visiontrack_db:
