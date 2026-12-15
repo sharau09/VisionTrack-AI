@@ -1,9 +1,5 @@
-<!--
-
 [![CI](https://github.com/sharau09/VisionTrack-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/sharau09/VisionTrack-AI/actions/workflows/ci.yml)
-  VisionTrack AI
-  A clean, technical README designed for GitHub rendering.
--->
+
 
 <div align="center">
 
