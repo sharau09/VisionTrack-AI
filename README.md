@@ -35,9 +35,9 @@ VisionTrack AI transforms visual data into actionable asset intelligence. It ana
 
 Designed around practical computer-vision workflows, the project combines a YOLO detection pipeline, ByteTrack-based tracking, a zone-event engine, a FastAPI service, and a Streamlit interface.
 
-> **Current stage — Engineering foundation**
+> **Project status — Working engineering prototype**
 >
-> The repository contains an implementation scaffold for inference, video tracking, zone-event primitives, API endpoints, dashboard workflows, tests, and container configuration. Domain-specific equipment recognition, persistent asset identity, and production alerting require additional data and engineering.
+> The repository includes YOLO inference integration, video tracking, polygon zone-event logic, API endpoints, a Streamlit upload interface, tests and container configuration. It is not a production surveillance or asset-management product. Domain-specific equipment recognition, persistent physical asset identity, production alerting and deployment hardening remain future work.
 
 ## ✨ Core Capabilities
 
